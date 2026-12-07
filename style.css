@@ -1,0 +1,359 @@
+/* ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ЦВЕТОВ (CSS-переменные)
+Используются по всему файлу через var(--имя) */
+:root {
+    --primary: #483D8B; /* Основной тёмно-фиолетовый (шапка, акценты) */
+    --primary-light: #6A5ACD; /* Светлый фиолетовый (навигация, кнопки) */
+    --accent: #f39c12; /* Оранжевый акцент (не используется, резерв) */
+    --bg: #f4f4f9; /* Светлый фон страницы */
+    --text: #333;  /* Основной цвет текста */
+}
+/* Базовые стили страницы  */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    color: var(--text);
+}
+/*  ШАПКА САЙТА (логотип + переключатель ролей) */
+.header {
+    background: var(--primary);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between; /* логотип слева, роли справа */
+    align-items: center;
+}
+/* Контейнер логотипа и названия */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+/* Картинка-логотип */
+.logo-img {
+    height: 50px;
+    background: white;
+    padding: 5px;
+    border-radius: 8px;
+}
+/* Заголовок с названием магазина */
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+/* Блок переключателя ролей (Гость/Клиент/Админ) */
+.role-switcher {
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+/* Кнопки-«пилюли» выбора роли */
+.role-pill {
+    padding: 6px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    user-select: none; /* нельзя выделить текст */
+    transition: 0.2s;
+}
+
+.role-pill:hover {
+    background: rgba(255,255,255,0.35);
+}
+/* Подсветка активной роли (когда выбран соответствующий radio) */
+#role-guest:checked  ~ .header .role-switcher label[for="role-guest"],
+#role-client:checked ~ .header .role-switcher label[for="role-client"],
+#role-admin:checked  ~ .header .role-switcher label[for="role-admin"] {
+    background: white;
+    color: var(--primary);
+}
+/* НАВИГАЦИОННОЕ МЕНЮ (Каталог / ЛК / Админка / Корзина) */
+.navigaz {
+    background: var(--primary-light);
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+/* Ссылки-переключатели в навигации */
+.navigaz label {
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    user-select: none;
+    transition: 0.3s;
+}
+
+.navigaz label:hover {
+    color: #ffd700; /* золотой при наведении */
+}
+/* Подсветка активной вкладки (radio:checked) */
+#one-catalog:checked ~ .navigaz label[for="one-catalog"],
+#one-profile:checked ~ .navigaz label[for="one-profile"],
+#one-admin:checked   ~ .navigaz label[for="one-admin"] {
+    color: #ffd700;
+}
+/* По умолчанию ЛК и Админка скрыты */
+#nav-profile, #nav-admin {
+    display: none;
+}
+/* ЛК виден только Клиенту, Админка — только Админу */
+#role-client:checked ~ .navigaz #nav-profile,
+#role-admin:checked  ~ .navigaz #nav-admin {
+    display: inline;
+}
+/* Кнопка корзины (прижата вправо через margin-left: auto) */
+.navigaz .knopka {
+    margin-left: auto;
+    background: white;
+    color: var(--primary-light) !important;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.navigaz .knopka:hover {
+    color: var(--primary-light) !important;
+    background: #f0f0f0;
+}
+/*  СИСТЕМА ПЕРЕКЛЮЧЕНИЯ СТРАНИЦ (SPA на радио-кнопках)
+Все разделы .vid скрыты, показывается только активный */
+.vid {
+    display: none;
+}
+/* Каталог доступен всем ролям */
+#role-guest:checked ~ #vid-catalog {
+    display: block;
+}
+
+#role-client:checked ~ #one-catalog:checked ~ #vid-catalog {
+    display: block;
+}
+
+#role-admin:checked ~ #one-catalog:checked ~ #vid-catalog {
+    display: block;
+}
+/* Личный кабинет — только клиенту */
+#role-client:checked ~ #one-profile:checked ~ #vid-profile {
+    display: block;
+}
+/* Админ-панель — только админу */
+#role-admin:checked ~ #one-admin:checked ~ #vid-admin {
+    display: block;
+}
+/* ПАНЕЛЬ ФИЛЬТРОВ КАТАЛОГА (поиск + сортировка) */
+.filters {
+    padding: 20px 30px;
+    display: flex;
+    gap: 15px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.filters input,
+.filters select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 250px;
+}
+   /* СЕТКА КАТАЛОГА АВТОМОБИЛЕЙ (адаптивная) */
+.catalog-container {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+/* Карточка автомобиля */
+.car-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+/* Плавный подъём карточки при наведении */
+.car-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+/* Фото машины в карточке */
+.car-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #eee;
+}
+/* Текстовая часть карточки */
+.car-info {
+    padding: 20px;
+    flex-grow: 1;  /* растягивается, чтобы кнопка была внизу */
+    display: flex;
+    flex-direction: column;
+}
+
+.car-info h3 {
+    margin: 0 0 10px 0;
+    font-size: 22px;
+    color: var(--primary);
+}
+
+.car-year {
+    color: #777;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.car-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 20px;
+    margin-top: auto;  /* прижимает цену вниз */
+}
+ /* Кнопка «Добавить в корзину» */
+.btn-buy {
+    display: block;
+    text-align: center;
+    background: var(--primary-light);
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-buy:hover {
+    background: var(--primary);
+}
+/* МОДАЛЬНОЕ ОКНО КОРЗИНЫ
+Показывается, когда чекбокс #corzina:checked */
+.Okno {
+    display: none;
+    position: fixed; /* поверх всей страницы */
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);  /* затемнение фона */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+/* Открытие окна корзины */
+#corzina:checked ~ #corzinaOkno {
+    display: flex;
+}
+/* Белая рамка внутри окна */
+.ramka {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 500px;
+    max-width: 90%;
+}
+
+.ramka h2 {
+    margin-top: 0;
+    color: var(--primary);
+}
+/* Одна строка товара в корзине */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+/* Итоговая сумма */
+.summa {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 20px;
+    color: var(--primary);
+}
+/* Кнопка «Оформить заказ» */
+.style-knopka {
+    width: 100%;
+    padding: 15px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.style-knopka:hover {
+    background: #219150;
+}
+/* Кнопка «Закрыть» (label, связанный с чекбоксом корзины) */
+.knopka-zakrit {
+    display: block;
+    text-align: center;
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background: #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.knopka-zakrit:hover {
+    background: #b8b8b8;
+}
+/* КОНТЕЙНЕРЫ ДЛЯ РАЗДЕЛОВ (ЛК, Админка) */
+.container-section {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+/* ТАБЛИЦЫ (списки заказов клиента и админа) */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.table th,
+.table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.table th {
+    background: var(--primary);
+    color: white;
+}
+/* СТАТУСНЫЕ БЕЙДЖИ (цветные метки статусов заказа) */
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+}
+
+.status-new        { background: #3498db; } /* Новый — синий */
+.status-processing { background: #f39c12; }  /* В обработке — оранжевый */
+.status-completed  { background: #27ae60; }  /* Завершен — зелёный */
+.status-cancelled  { background: #e74c3c; } /* Отменен — красный */
